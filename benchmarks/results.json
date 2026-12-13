@@ -1,0 +1,11 @@
+{
+  "status": "experimental",
+  "evaluation": "996/1,007 on held-out glyphs. Returns a teacher class ID. Segmentation and sequence assembly are separate.",
+  "variants": {
+    "fp32": {
+      "bytes": 185949,
+      "graph_sha256": "b3a50547e73bfd938cea7ba5c809dc19882c29550062bbcddf9abc18182cd036",
+      "source_sha256": "9a81b87cd1bde2c895e08e4e0e3687a60c152de23287dc75bf15d98f133e9555"
+    }
+  }
+}
