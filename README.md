@@ -39,3 +39,7 @@ The repository contains a training summary and inference artifacts. Training dat
 Training used internally prepared examples. The exported classifier operates on the preprocessed input described above.
 
 [Hugging Face model](https://huggingface.co/imsobluu/plate-glyph-classifier)
+
+## License
+
+The code and model weights are licensed under the [Apache License 2.0](LICENSE). Third-party materials retain their respective licenses.
