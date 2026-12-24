@@ -51,12 +51,21 @@ def predict(runtime, image):
         frame.paste(im, ((192 - im.width) // 2, (192 - im.height) // 2))
         x = np.asarray(frame, dtype=np.float32).transpose(2, 0, 1)[None] / 255
     else:
-        x = (
-            np.asarray(image.convert("L").resize((w, h), bilinear), dtype=np.float32)[
-                None, None
-            ]
-            / 255
-        )
+        if inp.shape[1] == 3:
+            side = h if isinstance(h, int) else 384
+            im = image.convert("RGB")
+            scale = side / max(im.width, im.height)
+            a, b = max(1, round(im.width * scale)), max(1, round(im.height * scale))
+            frame = Image.new("RGB", (side, side), (114, 114, 114))
+            frame.paste(im.resize((a, b), bilinear), ((side - a) // 2, (side - b) // 2))
+            x = np.asarray(frame, dtype=np.float32).transpose(2, 0, 1)[None] / 255.0
+        else:
+            x = (
+                np.asarray(image.convert("L").resize((w, h), bilinear), dtype=np.float32)[
+                    None, None
+                ]
+                / 255
+            )
     outputs = runtime.run(None, {inp.name: x})
     if not all(np.isfinite(y).all() for y in outputs):
         raise ValueError("Non-finite output")
@@ -72,6 +81,21 @@ def predict(runtime, image):
             o.name: labels[o.name][int(y[0].argmax())]
             for o, y in zip(runtime.get_outputs(), outputs)
         }
+    if inp.shape[1] == 3:
+        raw = outputs[0][0]
+        cls_scores = raw[4:]
+        best_cls = cls_scores.argmax(axis=0)
+        best_score = cls_scores.max(axis=0)
+        keep = np.flatnonzero(best_score > 0.25)
+        order = keep[np.argsort(-best_score[keep])][:20]
+        return [
+            {
+                "class_id": int(labels[int(best_cls[i])]),
+                "score": float(best_score[i]),
+                "xywh": [float(v) for v in raw[:4, i]],
+            }
+            for i in order
+        ]
     return labels[int(outputs[0][0].argmax())]
 
 

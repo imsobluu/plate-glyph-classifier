@@ -33,6 +33,9 @@ class RuntimeTest(unittest.TestCase):
             elif kind == "scene":
                 self.assertEqual(set(out), set(CONFIG["labels"]))
             elif kind == "class":
-                self.assertIn(out, CONFIG["labels"])
+                if runtime.get_inputs()[0].shape[1] == 3:
+                    self.assertIsInstance(out, list)
+                else:
+                    self.assertIn(out, CONFIG["labels"])
             else:
                 self.assertIsInstance(out, list)

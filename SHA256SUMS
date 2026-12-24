@@ -1,1 +1,3 @@
+b2635ed9dbb562fdd47310a2ae42b0043121c6707722adcff3f69c241c3687a9  models/plate-characters-yolo-fp32.onnx
+f114d2ce603906c3ab357dee86ef5e11b22c94bd73497393425e51758c914623  models/plate-characters-yolo-int8.onnx
 9a81b87cd1bde2c895e08e4e0e3687a60c152de23287dc75bf15d98f133e9555  models/plate-glyph-classifier-fp32.onnx

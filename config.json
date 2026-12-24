@@ -1,7 +1,9 @@
 {
   "kind": "class",
   "variants": {
-    "fp32": "models/plate-glyph-classifier-fp32.onnx"
+    "fp32": "models/plate-glyph-classifier-fp32.onnx",
+    "yolo_chars_int8": "models/plate-characters-yolo-int8.onnx",
+    "yolo_chars_fp32": "models/plate-characters-yolo-fp32.onnx"
   },
   "labels": [
     0,
