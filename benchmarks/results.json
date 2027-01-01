@@ -1,11 +1,65 @@
 {
   "status": "experimental",
-  "evaluation": "996/1,007 on held-out glyphs. Returns a teacher class ID. Segmentation and sequence assembly are separate.",
+  "evaluation": "Legacy presegmented 36x24 glyph CNN (fp32): 996/1,007 (98.91%) on held-out teacher-labeled glyphs. Dynamic YOLOv8n plate-character detector (yolo_chars_int8 = char_yolo8n_ms384_qat_minmax_int8 at imgsz=384): 15/24 exact vs runsheet GT (+1 over FP32 teacher), 16/18 exact and 18/18 digits vs teacher, 11/12 exact (12/12 digits) on real val plates, 36/45 exact (43/45 digits) on CMU valid, 5.8x faster than FP32 teacher (81.0 MiB peak RSS).",
+  "metrics": {
+    "fp32_glyph_cnn_holdout": {
+      "correct": 996,
+      "total": 1007,
+      "accuracy": 0.9891
+    },
+    "yolo_chars_int8_384": {
+      "exact_vs_runsheet_gt": [
+        15,
+        24
+      ],
+      "exact_vs_teacher": [
+        16,
+        18
+      ],
+      "digits_vs_teacher": [
+        18,
+        18
+      ],
+      "real_val_exact": [
+        11,
+        12
+      ],
+      "real_val_digits": [
+        12,
+        12
+      ],
+      "cmu_exact": [
+        36,
+        45
+      ],
+      "cmu_digits": [
+        43,
+        45
+      ],
+      "speedup_vs_teacher_fp32": 5.8,
+      "peak_rss_mib": 81.0
+    }
+  },
   "variants": {
     "fp32": {
+      "path": "models/plate-glyph-classifier-fp32.onnx",
       "bytes": 185949,
-      "graph_sha256": "b3a50547e73bfd938cea7ba5c809dc19882c29550062bbcddf9abc18182cd036",
-      "source_sha256": "9a81b87cd1bde2c895e08e4e0e3687a60c152de23287dc75bf15d98f133e9555"
+      "sha256": "9a81b87cd1bde2c895e08e4e0e3687a60c152de23287dc75bf15d98f133e9555",
+      "graph_sha256": "b3a50547e73bfd938cea7ba5c809dc19882c29550062bbcddf9abc18182cd036"
+    },
+    "yolo_chars_int8": {
+      "path": "models/plate-characters-yolo-int8.onnx",
+      "bytes": 3371230,
+      "sha256": "f114d2ce603906c3ab357dee86ef5e11b22c94bd73497393425e51758c914623",
+      "graph_sha256": "bf5852d5609c89f39a717416130c3174c36171afeb5eb0bd5c0b3ba630c3b783",
+      "speedup_vs_teacher_fp32": 5.8,
+      "peak_rss_mib": 81.0
+    },
+    "yolo_chars_fp32": {
+      "path": "models/plate-characters-yolo-fp32.onnx",
+      "bytes": 12143230,
+      "sha256": "b2635ed9dbb562fdd47310a2ae42b0043121c6707722adcff3f69c241c3687a9",
+      "graph_sha256": "0fc0f680543536f8d4f4aaf6c2cd10367d325bae3d4e48e496568d4465977dac"
     }
   }
 }

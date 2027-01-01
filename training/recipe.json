@@ -1,4 +1,7 @@
 {
-  "method": "Training used 4,309 teacher-labeled crops spanning 42 of 47 classes.",
+  "variants": {
+    "fp32": "3-block grayscale CNN trained on 4,309 teacher-labeled presegmented crops spanning 42 of 47 classes.",
+    "yolo_chars_int8_fp32": "Multi-scale dynamic YOLOv8n character detector (char_yolo8n_ms384) trained with QAT (DFL in FP32) and static MinMax INT8 quantization."
+  },
   "blind_evaluation": false
 }
